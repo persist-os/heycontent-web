@@ -392,35 +392,32 @@
       "Noto Color Emoji";
   }
 
-  /* Ensure proper text wrapping in chat messages */
-  .markdown-content {
+  /* Ensure proper text wrapping in chat messages.
+     `overflow-wrap: anywhere` (not `break-word`) is required: only `anywhere`
+     reduces an element's min-content width, which is what keeps long unbroken
+     tokens from forcing flex descendants (for example the inline-flex link in
+     LinkEmbed) wider than the chat bubble. */
+  .markdown-content,
+  .content-renderer {
     word-wrap: break-word;
-    overflow-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: anywhere;
     hyphens: auto;
     -webkit-hyphens: auto;
     -moz-hyphens: auto;
     -ms-hyphens: auto;
   }
 
-  .markdown-content * {
+  .markdown-content *,
+  .content-renderer * {
     word-wrap: break-word;
-    overflow-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: anywhere;
     max-width: 100%;
   }
 
-  /* Mobile-specific text wrapping for chat messages */
+  /* Mobile-specific spacing so list items do not run into the bubble edge */
   @media (max-width: 640px) {
-    .markdown-content {
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    .markdown-content * {
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    /* Ensure list items don't overflow on mobile */
     .markdown-content ul,
     .markdown-content ol {
       margin-left: 1rem !important;
@@ -429,19 +426,6 @@
 
     .markdown-content li {
       padding-right: 0.5rem;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    /* Chat content renderer mobile optimizations */
-    .chat-content-renderer {
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    .chat-content-renderer * {
-      word-break: break-word;
-      overflow-wrap: anywhere;
     }
   }
 }
